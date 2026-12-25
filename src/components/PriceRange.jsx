@@ -23,24 +23,26 @@ function PriceRange({ priceRange, initPriceRange, setPriceRange, isMobile }) {
     setLocalMax(priceRange?.max ?? maxLimit);
   }, [priceRange, minLimit, maxLimit]);
 
+  const updateRange = (nextMin, nextMax) => {
+    setLocalMin(nextMin);
+    setLocalMax(nextMax);
+    setPriceRange({
+      min: nextMin,
+      max: nextMax,
+      isApplied: true,
+    });
+  };
+
   const handleMinChange = (e) => {
     const val = Number(e.target.value);
     if (Number.isNaN(val)) return;
-    setLocalMin(Math.min(val, localMax));
+    updateRange(Math.min(val, localMax), localMax);
   };
 
   const handleMaxChange = (e) => {
     const val = Number(e.target.value);
     if (Number.isNaN(val)) return;
-    setLocalMax(Math.max(val, localMin));
-  };
-
-  const handleApply = () => {
-    setPriceRange({
-      min: localMin,
-      max: localMax,
-      isApplied: true,
-    });
+    updateRange(localMin, Math.max(val, localMin));
   };
 
   const handleReset = () => {
@@ -131,21 +133,12 @@ function PriceRange({ priceRange, initPriceRange, setPriceRange, isMobile }) {
         Rs. {localMin} - Rs. {localMax}
       </p>
 
-      {/* Buttons */}
-      <div className={`flex gap-2 pt-2 ${isMobile ? "" : ""}`}>
-        <button
-          type="button"
-          onClick={handleApply}
-          className={`flex-1 rounded-lg py-2 text-sm font-semibold transition ${focus}
-            bg-[#8A5A1E] text-white hover:bg-[#a26a2a]
-            dark:bg-[#D4B27A] dark:text-[#1a0d09] dark:hover:bg-[#e0c18c]`}
-        >
-          Apply
-        </button>
+      {/* Reset Button */}
+      <div className={`flex pt-2 ${isMobile ? "" : ""}`}>
         <button
           type="button"
           onClick={handleReset}
-          className={`flex-1 rounded-lg border py-2 text-sm font-semibold transition ${focus} ${line}
+          className={`w-full rounded-lg border py-2 text-sm font-semibold transition ${focus} ${line}
             text-[#2B1511] hover:bg-[#2B1511]/5
             dark:text-[#f3e5d8] dark:hover:bg-white/5`}
         >
